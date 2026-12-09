@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#2A1B15; --wine:#8E2A33; --wine2:#6E1F27; --gold:#B0894E;
+    --muted:#6B564A; --faint:#9A8577; --line:#e4dbce; --cream:#FBF6EE;
+    --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @page{ size:A4; margin:16mm 15mm; }
+  body{ font-family:var(--sans); color:var(--ink); font-size:10.5px; line-height:1.5; }
+  h1,h2,h3,h4{ font-family:var(--serif); color:var(--ink); line-height:1.1; }
+  .cover{ text-align:center; padding:40px 0 26px; border-bottom:2px solid var(--wine); margin-bottom:22px; }
+  .cover .badge{ font-size:9px; letter-spacing:.28em; text-transform:uppercase; color:var(--wine); font-weight:700; }
+  .cover h1{ font-size:44px; color:var(--wine); margin:12px 0 4px; letter-spacing:.02em; }
+  .cover h1 .it{ font-style:italic; }
+  .cover .sub{ font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .cover .rule{ width:46px; height:1px; background:var(--gold); margin:16px auto; }
+  .cover .desc{ font-family:var(--serif); font-style:italic; font-size:15px; color:var(--muted); }
+  h2.sec{ font-size:20px; color:var(--wine); margin:22px 0 4px; padding-top:8px; border-top:1px solid var(--line); }
+  h2.sec .n{ color:var(--gold); font-size:16px; }
+  .lead{ color:var(--muted); font-size:11px; margin-bottom:12px; }
+  h3{ font-size:14px; margin:14px 0 6px; color:var(--ink); }
+  h4{ font-size:11.5px; margin:10px 0 4px; color:var(--wine2); font-family:var(--sans); font-weight:700; letter-spacing:.02em; text-transform:uppercase; font-size:9.5px; }
+  p{ margin:0 0 7px; }
+  ul{ margin:0 0 9px; padding-left:16px; } li{ margin-bottom:3px; }
+  .muted{ color:var(--muted); } .faint{ color:var(--faint); }
+  strong{ color:var(--ink); }
+  .pill{ display:inline-block; font-size:8.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:99px; margin:0 4px 4px 0; }
+  .pill.ok{ background:#eef3e6; color:#4a5d2f; border:1px solid #cdd9b8; }
+  .pill.open{ background:#fbeee6; color:#b0562a; border:1px solid #e6c9b4; }
+  .card{ border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:8px 0; background:var(--cream); }
+  table{ width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:9.7px; }
+  th,td{ text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th{ background:var(--wine); color:#fff; font-family:var(--sans); font-weight:600; font-size:8.6px; letter-spacing:.05em; text-transform:uppercase; }
+  td.em{ color:var(--wine); font-weight:700; }
+  tr:nth-child(even) td{ background:#faf5ed; }
+  .callout{ border-left:3px solid var(--wine); background:#fbeeee; padding:9px 12px; border-radius:0 6px 6px 0; margin:9px 0; }
+  .callout.gold{ border-left-color:var(--gold); background:#f8f1e2; }
+  .callout .h{ font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--wine); font-weight:700; margin-bottom:3px; }
+  .two{ display:flex; gap:14px; } .two>div{ flex:1; }
+  .link{ color:var(--wine); font-weight:600; }
+  .foot{ margin-top:20px; padding-top:10px; border-top:1px solid var(--line); text-align:center; font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
+  .avoid{ page-break-inside:avoid; }
+</style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="badge">Resumo do Projeto · Dominium</div>
+    <h1>La <span class="it">Cueva</span></h1>
+    <div class="sub">Wineshop by Wein Martin Berg · München</div>
+    <div class="rule"></div>
+    <div class="desc">Tudo que foi criado e a decisão em aberto sobre pagamento e logística</div>
+    <p class="faint" style="font-size:9px;margin-top:10px">Julho de 2026 · documento interno</p>
+  </div>
+
+  <!-- 1 -->
+  <h2 class="sec"><span class="n">01</span> &nbsp;O que já foi criado</h2>
+  <p class="lead">Da estratégia de marca ao site publicado e funcional.</p>
+
+  <h3>Base estratégica</h3>
+  <table class="avoid">
+    <tr><th style="width:26%">Entregável</th><th>O que é</th></tr>
+    <tr><td class="em">Dossiê de marca</td><td>Documento-pai: essência, DNA, voz e tom, ICP, diferenciais, do-not-list, manifestos. Base de toda a comunicação.</td></tr>
+    <tr><td class="em">Pesquisa de mercado</td><td>Público 30+ de Munique, concorrentes (Munich Wine Rebels, Vino Verde, etc.) e benchmarks de preço de evento. 25 fontes verificadas.</td></tr>
+    <tr><td class="em">Manual da marca</td><td>Identidade verbal completa + direção visual (paleta vinho/creme/dourado, tipografia, fotografia).</td></tr>
+    <tr><td class="em">Plano de crescimento</td><td>6 meses: o evento como motor de venda, unit economics, funil, pilares de aquisição, roadmap.</td></tr>
+    <tr><td class="em">Brand hub</td><td>Central de documentos navegável (formato premium), pronta para publicar.</td></tr>
+  </table>
+
+  <h3>Site + E-commerce &nbsp;<span class="pill ok">no ar</span></h3>
+  <p class="muted"><strong>Endereço:</strong> <span class="link">la-cueva-site.vercel.app</span> &nbsp;·&nbsp; hospedado na Vercel.</p>
+
+  <div class="two">
+    <div>
+      <h4>Páginas</h4>
+      <ul class="muted">
+        <li>Home (banners, faixa de ícones, eventos, como funciona, história, produtos, empresas, localização, newsletter)</li>
+        <li>Eventos (cronograma + formulário de reserva)</li>
+        <li>Loja (23 vinhos reais do catálogo, com filtros)</li>
+        <li>Sobre Nós, Blog, Contato</li>
+        <li>Carrinho + página de sucesso</li>
+        <li>Páginas legais estruturadas (Impressum, Datenschutz, AGB, Widerruf)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Recursos</h4>
+      <ul class="muted">
+        <li><strong>Bilíngue DE / PT</strong> com seletor no cabeçalho (troca ao vivo)</li>
+        <li><strong>Age gate 18+</strong> na entrada</li>
+        <li><strong>Carrinho</strong> (produtos + reserva de eventos) e <strong>checkout Stripe</strong> já montado</li>
+        <li>Blog e eventos <strong>editáveis por dados</strong> (prontos p/ CMS depois)</li>
+        <li>Logo real + <strong>favicon</strong> (brasão)</li>
+        <li>Responsivo (mobile), banners com <strong>arraste</strong> (dedo/mouse)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout gold avoid">
+    <div class="h">Otimizações do feedback da Ana (aplicadas)</div>
+    <span class="muted">Removido o número de vagas dos eventos; produtores agora descritos como premiados/exclusivos (não "pequenos"); "vinicultores e enólogos de várias gerações" no lugar de "curadoria"; "Cantina" corrigido para <strong>"Fonda"</strong>; incluído trecho sobre vinho biológico e intelectualidade; retirado o "30 pessoas".</span>
+  </div>
+
+  <!-- 2 -->
+  <h2 class="sec"><span class="n">02</span> &nbsp;Questão em aberto: pagamento e logística de entrega</h2>
+  <p class="lead">Para vender de verdade na Alemanha, faltam dois blocos. Pesquisa web verificada (22 fontes, 23/25 afirmações confirmadas).</p>
+
+  <h3>A) Meios de pagamento</h3>
+  <p class="muted">Quatro métodos concentram <strong>~84%</strong> do e-commerce alemão (EHI 2025, por receita):</p>
+  <table class="avoid">
+    <tr><th>Método</th><th style="width:18%">Participação</th><th>Observação</th></tr>
+    <tr><td class="em">PayPal</td><td>28,5%</td><td>O "quase-padrão". Faltar dispara abandono de carrinho.</td></tr>
+    <tr><td class="em">Kauf auf Rechnung</td><td>25,8%</td><td>Compra na fatura (paga em 14–30 dias). Via Klarna/Riverty.</td></tr>
+    <tr><td class="em">SEPA-Lastschrift</td><td>17,3%</td><td>Débito. O <strong>mais barato</strong> por transação.</td></tr>
+    <tr><td class="em">Cartão</td><td>12,3%</td><td>Visa / Mastercard.</td></tr>
+  </table>
+  <p class="muted">O <strong>Stripe já montado</strong> cobre cartão, SEPA, Apple/Google Pay e Klarna — mas <strong>não faz PayPal</strong> (o método nº1).</p>
+
+  <div class="callout avoid">
+    <div class="h">Solução identificada · Pagamento</div>
+    <span class="muted"><strong>Mollie</strong> como PSP único: cobre PayPal + Kauf auf Rechnung + cartão + SEPA + Apple/Google Pay num só provedor, <strong>sem mensalidade e sem setup</strong>. Paga-se só por transação.</span>
+  </div>
+
+  <h4>Custo por método (Mollie · Alemanha)</h4>
+  <table class="avoid">
+    <tr><th>Meio</th><th>Taxa</th><th>Meio</th><th>Taxa</th></tr>
+    <tr><td>Cartão (consumidor UE)</td><td class="em">1,80% + 0,25 €</td><td>Klarna / Rechnung</td><td>2,99% + 0,35 €</td></tr>
+    <tr><td>Apple / Google Pay</td><td>1,80% + 0,25 €</td><td>SEPA-Lastschrift</td><td class="em">0,35 € fixo</td></tr>
+    <tr><td>PayPal</td><td>2,49% + 0,45 €</td><td>Mensalidade / setup</td><td class="em">Nenhuma</td></tr>
+  </table>
+
+  <h4>Quanto custa na prática (por pedido)</h4>
+  <table class="avoid">
+    <tr><th>Ticket</th><th>Cartão</th><th>PayPal</th><th>Klarna</th><th>SEPA</th></tr>
+    <tr><td>30 € (1–2 garrafas)</td><td>0,79 €</td><td>1,20 €</td><td>1,25 €</td><td class="em">0,35 €</td></tr>
+    <tr><td>60 € (evento / caixa)</td><td>1,33 €</td><td>1,94 €</td><td>2,14 €</td><td class="em">0,35 €</td></tr>
+    <tr><td>90 € (caixa de 6)</td><td>1,87 €</td><td>2,69 €</td><td>3,04 €</td><td class="em">0,35 €</td></tr>
+  </table>
+  <p class="muted">Taxa média realista com o mix alemão: <strong>~2,5% a 3%</strong> por venda. Estimativa mensal (ticket 50 €): <strong>20 pedidos → ~27 €</strong>; <strong>50 pedidos → ~68 €</strong>; <strong>100 pedidos → ~137 €</strong>. Em mês sem venda, custo zero.</p>
+
+  <h3>B) Logística de entrega e compliance</h3>
+  <div class="callout avoid">
+    <div class="h">Ponto crítico · não-negociável</div>
+    <span class="muted">Por lei (§ 9 JuSchG), a <strong>verificação de idade tem que ocorrer NA ENTREGA</strong> física, não basta o age gate no site. Um aviso na loja já foi julgado insuficiente em tribunal (LG Bochum). Risco: multa até <strong>50.000 €</strong>.</span>
+  </div>
+  <ul class="muted">
+    <li><strong>Transportadora:</strong> só <strong>DHL</strong> (Ident-Check / Alterssichtprüfung) atende de forma viável para volume baixo. Distingue 16 e 18 anos. DPD/GLS/UPS não fazem checagem de idade; Hermes provavelmente exige volume alto.</li>
+    <li><strong>Idade do vinho:</strong> o limite legal para <strong>vinho é 16 anos</strong> (18 só para destilados). Dá para configurar o DHL em 16 ou 18.</li>
+    <li><strong>Embalagem:</strong> caixas de vinho <strong>certificadas PTZ</strong> — sem elas, a transportadora recusa indenização por quebra.</li>
+    <li><strong>Lei de embalagens:</strong> registro <strong>LUCID (Verpackungsgesetz)</strong> obrigatório para quem envia mercadoria embalada.</li>
+    <li><strong>Fulfillment:</strong> começar com <strong>envio próprio</strong> pela Ana (volume baixo); migrar para operador logístico (3PL) ao escalar.</li>
+  </ul>
+  <div class="callout gold avoid">
+    <div class="h">Solução identificada · Logística</div>
+    <span class="muted"><strong>DHL com Ident-Check</strong> (idade 16 p/ vinho) + <strong>caixas PTZ</strong> de 6 garrafas + <strong>envio próprio</strong> no início + registro <strong>LUCID</strong>. Ajustar o age gate do site de 18 para 16 se a oferta for só vinho.</span>
+  </div>
+
+  <!-- 3 -->
+  <h2 class="sec"><span class="n">03</span> &nbsp;Pendências e próximos passos</h2>
+
+  <div class="two">
+    <div>
+      <h4>O que precisamos da Ana</h4>
+      <ul class="muted">
+        <li>Dados do <strong>Gewerbe</strong> + IBAN + Impressum (razão, endereço, USt-IdNr., responsável)</li>
+        <li>Decisão da <strong>rota de pagamento</strong> (recomendado: Mollie)</li>
+        <li>Abrir <strong>conta DHL comercial</strong> e ativar Ident-Check</li>
+        <li>Registro <strong>LUCID</strong> + licença de embalagem</li>
+        <li>Fotos reais e nomes/datas dos <strong>restaurantes parceiros</strong></li>
+        <li>Definir idade (16 ou 18) e regiões de envio (DE/AT)</li>
+        <li>Revisão jurídica das páginas legais</li>
+      </ul>
+    </div>
+    <div>
+      <h4>A confirmar (cotação real)</h4>
+      <ul class="muted">
+        <li>Frete DHL por pacote (caixa de 6)</li>
+        <li>Custo extra do DHL Ident-Check por envio</li>
+        <li>Preço das caixas PTZ</li>
+        <li>Passos e custos do registro LUCID</li>
+        <li>Chave da Stripe/Mollie para ativar o pagamento</li>
+      </ul>
+      <h4 style="margin-top:10px">Status geral</h4>
+      <p><span class="pill ok">pronto</span> marca, pesquisa, site, e-commerce (front)</p>
+      <p><span class="pill open">a decidir</span> PSP de pagamento (Mollie)</p>
+      <p><span class="pill open">a decidir</span> DHL + verificação de idade</p>
+    </div>
+  </div>
+
+  <div class="callout avoid" style="margin-top:12px">
+    <div class="h">Recomendação em uma linha</div>
+    <span class="muted"><strong>Pagamento:</strong> ir de <strong>Mollie</strong> (cobre tudo, sem custo fixo, ~2,5–3% por venda). &nbsp; <strong>Entrega:</strong> <strong>DHL Ident-Check</strong> + caixas PTZ + envio próprio. O primeiro passo é a Ana abrir as contas (Mollie + DHL); a parte técnica do site eu implemento em seguida.</span>
+  </div>
+
+  <p class="faint" style="font-size:8.5px;margin-top:10px">Nota: não é aconselhamento jurídico. Os pontos legais (JuSchG, Verpackungsgesetz) e os textos legais devem passar por revisão de um advogado alemão antes do launch. Custos marcados como "a confirmar" precisam de cotação real.</p>
+
+  <div class="foot">La Cueva · Wein Martin Berg (WMBPro) · Dominium · 2026</div>
+
+</body>
+</html>

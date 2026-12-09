@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{ --ink:#2A1B15; --wine:#8E2A33; --wine2:#6E1F27; --gold:#B0894E; --muted:#6B564A; --faint:#9A8577; --line:#e4dbce; --cream:#FBF6EE;
+    --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @page{ size:A4; margin:15mm 14mm; }
+  body{ font-family:var(--sans); color:var(--ink); font-size:10px; line-height:1.45; }
+  h1,h2,h3{ font-family:var(--serif); color:var(--ink); line-height:1.1; }
+  .cover{ text-align:center; padding:30px 0 20px; border-bottom:2px solid var(--wine); margin-bottom:18px; }
+  .cover .badge{ font-size:8.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--wine); font-weight:700; }
+  .cover h1{ font-size:38px; color:var(--wine); margin:8px 0 2px; }
+  .cover h1 .it{ font-style:italic; }
+  .cover .sub{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  .cover .desc{ font-family:var(--serif); font-style:italic; font-size:14px; color:var(--muted); margin-top:8px; }
+  h2.sec{ font-size:18px; color:var(--wine); margin:18px 0 4px; padding-top:7px; border-top:1px solid var(--line); }
+  h2.sec .n{ color:var(--gold); font-size:14px; }
+  .lead{ color:var(--muted); font-size:10px; margin-bottom:9px; }
+  p{ margin:0 0 6px; } ul{ margin:0 0 8px; padding-left:15px; } li{ margin-bottom:2.5px; }
+  .muted{ color:var(--muted); } strong{ color:var(--ink); }
+  table{ width:100%; border-collapse:collapse; margin:6px 0 10px; font-size:9px; }
+  th,td{ text-align:left; padding:5px 7px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th{ background:var(--wine); color:#fff; font-family:var(--sans); font-weight:600; font-size:8px; letter-spacing:.04em; text-transform:uppercase; }
+  tr:nth-child(even) td{ background:#faf5ed; }
+  .st{ font-weight:700; font-size:8px; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; }
+  .done{ color:#4a5d2f; } .prog{ color:#9a6a1e; } .todo{ color:#8E2A33; } .block{ color:#b0562a; }
+  .pmatrix td:first-child{ font-weight:700; color:var(--wine); white-space:nowrap; }
+  .callout{ border-left:3px solid var(--wine); background:#fbeeee; padding:8px 11px; border-radius:0 6px 6px 0; margin:8px 0; }
+  .callout.gold{ border-left-color:var(--gold); background:#f8f1e2; }
+  .callout.green{ border-left-color:#4a5d2f; background:#eef3e6; }
+  .callout .h{ font-size:8px; letter-spacing:.13em; text-transform:uppercase; color:var(--wine); font-weight:700; margin-bottom:3px; }
+  .two{ display:flex; gap:14px; } .two>div{ flex:1; }
+  .foot{ margin-top:16px; padding-top:8px; border-top:1px solid var(--line); text-align:center; font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
+  .avoid{ page-break-inside:avoid; }
+  .chk{ list-style:none; padding-left:0; } .chk li{ padding-left:18px; position:relative; margin-bottom:4px; }
+  .chk li:before{ content:"☐"; position:absolute; left:0; color:var(--wine); font-size:11px; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="badge">Backlog de Compliance & Checkout · Dominium</div>
+    <h1>La <span class="it">Cueva</span></h1>
+    <div class="sub">Aprovação de meios de pagamento · Alemanha</div>
+    <div class="desc">Playbook mapeado ao nosso site: o que já foi feito, o que falta e quem faz</div>
+    <p class="faint" style="font-size:8.5px;margin-top:8px">Base: Playbook de Compliance v1.0 (06/08/2026) · site auditado: la-cueva-site.vercel.app</p>
+  </div>
+
+  <div class="callout green avoid">
+    <div class="h">Feito agora (este lote de dev)</div>
+    <span class="muted">Removido o link ODR do Impressum (plataforma encerrada em 20/07/2025) · removido "fotos reais serão adicionadas" da loja · checkout sem texto técnico interno, botão final <strong>"Zahlungspflichtig bestellen"</strong>, métodos não anunciados antes da aprovação · <strong>Grundpreis por litro</strong> + <strong>"Enthält Sulfite"</strong> em todos os produtos · aviso de pedido com obrigação de pagamento e verificação de idade no checkout · alemão já é padrão + seletor DE/PT.</span>
+  </div>
+
+  <h2 class="sec"><span class="n">01</span> &nbsp;Matriz de prioridades</h2>
+  <table class="pmatrix avoid">
+    <tr><th style="width:18%">Nível</th><th style="width:32%">Quando</th><th>Definição</th></tr>
+    <tr><td>P0 · Bloqueador</td><td>Antes de qualquer onboarding</td><td>Sem placeholders; identidade legal fechada; políticas essenciais; catálogo real; checkout coerente; domínio próprio.</td></tr>
+    <tr><td>P1 · Pré-lançamento</td><td>Antes de aceitar pagamento real</td><td>Frete, idade, documentos, consentimento, e-mails, testes, monitoramento, backup.</td></tr>
+    <tr><td>P2 · Pós-aprovação</td><td>Logo após habilitar o PSP</td><td>Métodos locais, webhooks, reconciliação, chargebacks, observabilidade.</td></tr>
+    <tr><td>P3 · Escala</td><td>Ao aumentar volume/países</td><td>3PL, Áustria, antifraude avançado, CMS/PIM, auditoria periódica.</td></tr>
+  </table>
+
+  <h2 class="sec"><span class="n">02</span> &nbsp;Backlog mapeado (status × responsável)</h2>
+  <table class="avoid">
+    <tr><th style="width:40%">Item</th><th style="width:9%">Prior.</th><th style="width:20%">Status</th><th>Responsável</th></tr>
+    <tr><td>Alemão padrão nas páginas transacionais/legais</td><td>P0</td><td class="st done">Feito</td><td>Dev</td></tr>
+    <tr><td>Seletor DE/PT persistente</td><td>P0</td><td class="st done">Feito</td><td>Dev</td></tr>
+    <tr><td>Remover link ODR do Impressum</td><td>P0</td><td class="st done">Feito</td><td>Dev</td></tr>
+    <tr><td>Remover "fotos serão adicionadas" da loja</td><td>P0</td><td class="st done">Feito</td><td>Dev</td></tr>
+    <tr><td>Checkout sem texto técnico + botão "Zahlungspflichtig bestellen"</td><td>P0</td><td class="st done">Feito</td><td>Dev</td></tr>
+    <tr><td>Não anunciar PayPal/Klarna antes da aprovação</td><td>P0</td><td class="st done">Feito</td><td>Dev</td></tr>
+    <tr><td>Grundpreis (€/L) + "Enthält Sulfite" nos produtos</td><td>P0</td><td class="st done">Feito</td><td>Dev</td></tr>
+    <tr><td>Repetir idade em produto/carrinho/checkout</td><td>P0</td><td class="st prog">Parcial (checkout ok)</td><td>Dev</td></tr>
+    <tr><td>Über uns / Geschäftsmodell (não é marketplace)</td><td>P0</td><td class="st prog">Parcial (Sobre existe)</td><td>Dev</td></tr>
+    <tr><td>Auto-hospedar fontes (tirar Google Fonts CDN)</td><td>P1</td><td class="st todo">A fazer</td><td>Dev</td></tr>
+    <tr><td>Catálogo em HTML/SSR (visível a crawler/analista)</td><td>P0</td><td class="st todo">A fazer</td><td>Dev</td></tr>
+    <tr><td>Camada PSP-agnóstica + webhooks + máquina de estados</td><td>P1</td><td class="st todo">A fazer</td><td>Dev</td></tr>
+    <tr><td>Página Versand &amp; Lieferung</td><td>P0</td><td class="st todo">A fazer</td><td>Dev + dados Ana</td></tr>
+    <tr><td>Página Rückgabe &amp; Erstattung</td><td>P0</td><td class="st todo">A fazer</td><td>Dev + jurídico</td></tr>
+    <tr><td>Página Jugendschutz (política 16/18)</td><td>P0</td><td class="st todo">A fazer</td><td>Dev + decisão Ana</td></tr>
+    <tr><td>Cookie-Einstellungen (banner + bloqueio prévio)</td><td>P1</td><td class="st todo">A fazer</td><td>Dev</td></tr>
+    <tr><td>Página Zahlungsmethoden (métodos ativos reais)</td><td>P1</td><td class="st todo">A fazer</td><td>Dev (após PSP)</td></tr>
+    <tr><td>Fichas dos 23 vinhos completas (foto, dados alimentares)</td><td>P0</td><td class="st block">Bloqueado</td><td>Ana + Dev</td></tr>
+    <tr><td>Fotos reais frente/verso dos rótulos</td><td>P0</td><td class="st block">Bloqueado</td><td>Ana</td></tr>
+    <tr><td>Impressum completo (dados reais, sem placeholder)</td><td>P0</td><td class="st block">Bloqueado</td><td>Ana + Dev</td></tr>
+    <tr><td>Datenschutz / AGB / Widerruf — redação final</td><td>P0</td><td class="st block">Bloqueado</td><td>Advogado + Dev</td></tr>
+    <tr><td>Domínio próprio + redirecionamento 301</td><td>P0</td><td class="st block">Bloqueado</td><td>Ana</td></tr>
+    <tr><td>Data Room de documentos (Empresa, Banco, Álcool, Logística)</td><td>P0</td><td class="st block">Bloqueado</td><td>Ana</td></tr>
+  </table>
+
+  <h2 class="sec"><span class="n">03</span> &nbsp;Checklist da Ana &nbsp;<span style="font-size:10px;color:var(--muted);font-family:var(--sans)">(Sprint 0 — desbloqueia tudo)</span></h2>
+  <p class="lead">Sem estes itens, o site não pode ser submetido ao provedor de pagamento (regra do playbook: zero placeholders).</p>
+  <div class="two">
+    <div>
+      <h4 style="font-family:var(--sans);font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--wine2);margin-bottom:5px">Dados e decisões</h4>
+      <ul class="chk muted">
+        <li>Razão social, forma jurídica, endereço, telefone, registro e <strong>USt-IdNr./Steuernummer</strong></li>
+        <li>Representante legal e responsável editorial</li>
+        <li><strong>IBAN empresarial</strong> + carta/extrato bancário (titular igual)</li>
+        <li>Decidir oficialmente <strong>16 ou 18 anos</strong> e documentar a política</li>
+        <li>Países/regiões de entrega (DE agora; AT depois)</li>
+        <li><strong>Domínio próprio</strong> + e-mail corporativo</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-family:var(--sans);font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--wine2);margin-bottom:5px">Operação e documentos</h4>
+      <ul class="chk muted">
+        <li>Conta <strong>DHL comercial</strong> + serviço de verificação de idade + tabela de frete</li>
+        <li>Registro <strong>LUCID</strong> + licença de sistema dual (embalagens)</li>
+        <li><strong>Fotos frente/verso</strong> + dados técnicos e alimentares dos 23 vinhos</li>
+        <li>Operador alimentar/importador responsável por cada SKU</li>
+        <li>Resposta escrita sobre <strong>licenças</strong> de venda online e degustações</li>
+        <li>Contratos, datas e locais dos <strong>eventos</strong></li>
+        <li>Data Room (empresa, UBO, banco, álcool, fornecedores, logística)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="n">04</span> &nbsp;O que precisa de advogado alemão</h2>
+  <ul class="muted">
+    <li>Redação final de <strong>AGB</strong> (módulos separados para vinho e degustações), <strong>Datenschutz</strong> (gerada a partir da stack real: Vercel, PSP, e-mail, analytics, DHL), <strong>Widerruf</strong> + formulário-modelo, <strong>Versand</strong> e <strong>Rückgabe/Erstattung</strong>.</li>
+    <li>Confirmar a <strong>informação ADR</strong> aplicável (a ODR europeia foi encerrada).</li>
+    <li>Validar a <strong>política de idade</strong> (16 para vinho vs 18 empresarial) e as exceções de Widerruf para eventos com data fixa.</li>
+    <li>Regras de <strong>informação alimentar</strong> do vinho (ingredientes/nutrição pós-08/12/2023).</li>
+  </ul>
+  <div class="callout avoid">
+    <div class="h">Divisão de papéis (regra do playbook)</div>
+    <span class="muted">O <strong>dev prepara estrutura, campos, componentes e integrações</strong> — não improvisa redação legal. O <strong>advogado</strong> escreve os textos. A <strong>Ana</strong> fornece dados, contas e evidências. Tudo que aparece no site tem que <strong>bater exatamente</strong> com o cadastro do provedor e do banco.</span>
+  </div>
+
+  <h2 class="sec"><span class="n">05</span> &nbsp;Sequência recomendada</h2>
+  <table class="avoid">
+    <tr><th style="width:26%">Sprint</th><th style="width:20%">Responsável</th><th>Foco</th></tr>
+    <tr><td>0 · Decisões</td><td>Ana + jurídico</td><td>Entidade, idade, países, domínio, DHL, LUCID, licenças, dados mestres.</td></tr>
+    <tr><td>1 · Fundação</td><td>Dev</td><td>Domínio, footer completo, rotas legais, remover placeholders, catálogo em HTML.</td></tr>
+    <tr><td>2 · Catálogo</td><td>Dev + Ana</td><td>23 fichas completas, fotos/rótulos, Grundpreis, estoque, dados alimentares.</td></tr>
+    <tr><td>3 · Legal/privacidade</td><td>Jurídico + Dev</td><td>Textos revisados, cookie manager, consentimentos, newsletter double opt-in.</td></tr>
+    <tr><td>4 · Checkout/logística</td><td>Dev + Ana</td><td>Frete, idade, botão legal, e-mails, estados do pedido, avarias.</td></tr>
+    <tr><td>5 · PSP</td><td>Dev + Ana</td><td>Onboarding, métodos aprovados, chaves, webhooks, reembolsos, testes.</td></tr>
+    <tr><td>6 · Go-live</td><td>Todos</td><td>Pedido real, reembolso real, entrega piloto, auditoria, pacote de evidências.</td></tr>
+  </table>
+
+  <p class="faint" style="font-size:8px;margin-top:8px">Nota: não é aconselhamento jurídico. O playbook reduz retrabalho e aumenta a chance de aprovação, mas não a garante — o provedor pode pedir mais dados ou recusar conforme sua análise de risco. Textos legais e venda de álcool devem ser validados por profissionais e autoridades na Alemanha.</p>
+  <div class="foot">La Cueva · Wein Martin Berg (WMBPro) · Dominium · 2026</div>
+</body>
+</html>

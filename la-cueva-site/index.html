@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Cueva — Weinverkostungen & Bio-Weine bei München</title>
+  <meta name="description" content="La Cueva: Weinverkostungen als Erlebnis und ausgewählte Bio-Weine, in München und Umgebung." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- AGE GATE -->
+  <div class="agegate" id="agegate">
+    <div class="box">
+      <h3>Willkommen bei La Cueva</h3>
+      <p>Para entrar, confirme que você tem 18 anos ou mais. Vendemos vinho e bebidas alcoólicas.</p>
+      <div class="row">
+        <button class="btn btn-primary" data-age="yes">Tenho 18 anos ou mais</button>
+        <button class="btn btn-light" data-age="no">Sou menor</button>
+      </div>
+      <div class="fine">Ao continuar, você aceita a nossa <a href="datenschutz.html">política de privacidade</a>.</div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container bar">
+      <a href="index.html" aria-label="La Cueva"><img class="brand-logo" src="logo.svg" alt="La Cueva" /></a>
+      <nav class="nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="loja.html">Loja</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="blog.html">Blog</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <a href="eventos.html" class="btn btn-primary btn-sm" style="display:none" id="book-cta">Reservar</a>
+        <button class="cart-btn" data-open-cart aria-label="Carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.1a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17.5" cy="19.5" r="1.3"/></svg><span class="cart-count" data-cart-count style="display:none">0</span></button>
+        <button class="hamburger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DOBRA 01 · HERO SLIDER -->
+  <section class="hero">
+    <div class="slides">
+      <div class="slide on">
+        <div class="bg bg-table"></div><div class="veil"></div>
+        <div class="inner"><div class="copy">
+          <div class="kick">Weinverkostung als Erlebnis</div>
+          <h2>Descubra vinhos <em>de verdade</em>, sem formalidade</h2>
+          <p>Uma noite de degustação em torno de vinhos bio premiados, com gente boa e uma boa história.</p>
+          <div class="meta">Próximo evento · 14 de agosto · Gröbenzell · a partir de 69 €</div>
+          <div class="actions">
+            <a href="eventos.html" class="btn btn-primary">Reservar vaga</a>
+            <a href="#historia" class="btn btn-light">Nossa história</a>
+          </div>
+        </div></div>
+      </div>
+      <div class="slide">
+        <div class="bg bg-vines"></div><div class="veil"></div>
+        <div class="inner"><div class="copy">
+          <div class="kick">Premiados e exclusivos</div>
+          <h2>Vinicultores e enólogos de <em>várias gerações</em></h2>
+          <p>Famílias vinícolas da França e da Alemanha, com tradição de gerações. Vinhos exclusivos, de produção controlada e muito premiados.</p>
+          <div class="meta">Bio · Demeter · James Suckling · Jancis Robinson · Decanter</div>
+          <div class="actions">
+            <a href="loja.html" class="btn btn-primary">Ver a loja</a>
+            <a href="sobre.html" class="btn btn-light">Conheça a família</a>
+          </div>
+        </div></div>
+      </div>
+      <div class="slide">
+        <div class="bg bg-cellar"></div><div class="veil"></div>
+        <div class="inner"><div class="copy">
+          <div class="kick">México e Alemanha à mesa</div>
+          <h2>Uma fonda que virou <em>tradição</em></h2>
+          <p>De um ponto de encontro de intelectuais na Cidade do México a uma mesa perto de Munique.</p>
+          <div class="meta">Seit 2017</div>
+          <div class="actions">
+            <a href="sobre.html" class="btn btn-primary">Conheça a família</a>
+            <a href="loja.html" class="btn btn-light">Ver a loja</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+    <div class="slider-dots"><button class="on"></button><button></button><button></button></div>
+  </section>
+
+  <!-- DOBRA 02 · TRUST STRIP -->
+  <section class="trust">
+    <div class="container row">
+      <div class="item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9.5H3z"/><path d="M14 10h3.8l2.7 3v3H14z"/><circle cx="7" cy="18" r="1.9"/><circle cx="17" cy="18" r="1.9"/></svg></span><div><div class="t">Entregamos</div><div class="s">Envio em toda a região</div></div></div>
+      <div class="item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6v4.9c0 4.5-3 7.6-7 9.1-4-1.5-7-4.6-7-9.1V5.6z"/><path d="M9 11.8l2.1 2.1L15.2 9.8"/></svg></span><div><div class="t">Confiança</div><div class="s">Vinhos bio e premiados</div></div></div>
+      <div class="item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.8" y="13.3" width="3.6" height="6.2" rx="1.8"/><rect x="17.6" y="13.3" width="3.6" height="6.2" rx="1.8"/><path d="M12 21.2h2.4a2.6 2.6 0 0 0 2.6-2.6v-1"/></svg></span><div><div class="t">Atendimento Online</div><div class="s">Suporte por WhatsApp</div></div></div>
+    </div>
+  </section>
+
+  <!-- DOBRA 03 · PRÓXIMOS EVENTOS -->
+  <section class="section" id="eventos">
+    <div class="container">
+      <div class="waitban">
+        <span class="big">Reserve seu lugar</span>
+        <p>As vagas são limitadas e preenchem rápido. Escreva no WhatsApp e garanta sua presença.</p>
+      </div>
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Agenda</div>
+          <h2 class="section-title">Próximos eventos</h2>
+        </div>
+        <a href="eventos.html" class="btn btn-ghost">Ver cronograma completo →</a>
+      </div>
+      <div class="events-grid" id="home-events"></div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA (Designkonzept: 3 passos contra a insegurança) -->
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head" style="justify-content:center;text-align:center">
+        <div>
+          <div class="eyebrow">Como funciona uma degustação</div>
+          <h2 class="section-title">Sem prova oral. Só o prazer de provar.</h2>
+        </div>
+      </div>
+      <div class="steps3">
+        <div class="step"><div class="n">1</div><h3>Você reserva</h3><p>Escolhe a data e o restaurante parceiro, e garante sua vaga em poucos cliques.</p></div>
+        <div class="step"><div class="n">2</div><h3>A gente conduz</h3><p>Começamos por um branco ou espumante leve e seguimos descobrindo, sem formalidade.</p></div>
+        <div class="step"><div class="n">3</div><h3>Você leva pra casa</h3><p>Gostou de um vinho? Leva a garrafa na hora ou pela nossa loja.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOBRA 04 · NOSSA HISTÓRIA -->
+  <section class="section" id="historia">
+    <div class="container">
+      <div class="story">
+        <div class="img"><div class="stamp">La Cueva · Ciudad de México</div></div>
+        <div class="txt">
+          <div class="eyebrow">Nossa história</div>
+          <h2>Começou numa fonda na Cidade do México</h2>
+          <p>O nome La Cueva vem da fonda da avó de Ana, a casa de comida caseira que virou ponto de encontro de intelectuais como Diego Rivera e Carlos Fuentes. Era gente reunida ao redor de uma mesa, com o que dizer.</p>
+          <p>Hoje, perto de Munique, Ana e Mathias seguem a mesma ideia. A filha Julia, enóloga, foi o gatilho da família para entrar no mundo do vinho. Cada garrafa que servimos tem um rosto e uma história.</p>
+          <p>Vinho e pensamento sempre estiveram juntos. Por isso escolhemos vinhos biológicos: feitos com respeito à terra e ao tempo, como quem cultiva boas ideias.</p>
+          <div class="sign">Ana &amp; Mathias</div>
+          <div style="margin-top:22px"><a href="sobre.html" class="btn btn-ghost">Conheça a família →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOBRA 05 · PRODUTOS -->
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Nossa seleção</div>
+          <h2 class="section-title">Vinhos escolhidos garrafa a garrafa</h2>
+        </div>
+        <a href="loja.html" class="btn btn-ghost">Ver a loja completa →</a>
+      </div>
+      <div class="prod-scroller" id="home-products"></div>
+    </div>
+  </section>
+
+  <!-- PARA EMPRESAS (brief: Firmenveranstaltungen) -->
+  <section class="section">
+    <div class="container">
+      <div class="corp">
+        <div class="txt">
+          <div class="eyebrow">Para empresas</div>
+          <h2>Uma experiência de vinho para o seu time ou seus clientes</h2>
+          <p>Eventos corporativos, confraternizações e recepções com curadoria, no local que você preferir.</p>
+          <p>Conte com um formato sob medida, do aperitivo à harmonização completa.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:22px;margin-bottom:14px">Fale com a gente</h3>
+          <div class="field"><label>Empresa</label><input type="text" placeholder="Nome da empresa" /></div>
+          <div class="field"><label>E-mail</label><input type="email" placeholder="voce@empresa.de" /></div>
+          <div class="field"><label>Número de convidados</label><input type="text" placeholder="ex.: 15" /></div>
+          <button class="btn btn-primary btn-block">Pedir uma proposta</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOBRA 06 · LOCALIZAÇÃO -->
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head"><div><div class="eyebrow">Onde estamos</div><h2 class="section-title">Localização</h2></div></div>
+      <div class="loc">
+        <div class="map">
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=11.35%2C48.18%2C11.48%2C48.24&amp;layer=mapnik&amp;marker=48.2088%2C11.3675" title="Mapa Gröbenzell" loading="lazy"></iframe>
+        </div>
+        <div class="info">
+          <h2>La Cueva · Wein Martin Berg</h2>
+          <div class="line"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.5-5.7 6.5-10.5a6.5 6.5 0 0 0-13 0C5.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg></span><span>Gröbenzell (Landkreis Fürstenfeldbruck), bei München</span></div>
+          <div class="line"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7.5l8 5.5 8-5.5"/></svg></span><span>ana.martin@wmbpro.com</span></div>
+          <div class="line"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.3a7.3 7.3 0 0 1-10.6 6.5L4 19.5l1.7-4.1A7.3 7.3 0 1 1 20.5 11.3z"/></svg></span><span>Atendimento por WhatsApp</span></div>
+          <div class="line"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10l-.8 5.5a4.2 4.2 0 0 1-8.4 0z"/><path d="M12 13.2v6.3M8.5 19.5h7"/></svg></span><span>Degustações em restaurantes parceiros na região de Munique</span></div>
+          <div style="margin-top:20px"><a href="contato.html" class="btn btn-primary">Fale conosco</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER / WEINCLUB -->
+  <section class="section">
+    <div class="container">
+      <div class="news">
+        <h2>Weinclub &amp; Newsletter</h2>
+        <p>Receba os próximos eventos em primeira mão e novidades da nossa seleção.</p>
+        <form onsubmit="return false">
+          <input type="email" placeholder="Seu melhor e-mail" />
+          <button class="btn btn-light">Quero receber</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="grid">
+        <div class="about">
+          <img class="logo-foot" src="logo.svg" alt="La Cueva" />
+          <p>Weinverkostungen als Erlebnis e vinhos bio premiados e exclusivos, em München e Umgebung.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <a href="eventos.html">Eventos</a>
+          <a href="loja.html">Loja</a>
+          <a href="sobre.html">Sobre Nós</a>
+          <a href="blog.html">Blog</a>
+          <a href="contato.html">Contato</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <a href="agb.html">AGB</a>
+          <a href="widerruf.html">Widerruf</a>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <a href="mailto:ana.martin@wmbpro.com">ana.martin@wmbpro.com</a>
+          <a href="https://www.instagram.com/wein.martinbergwmbpro/" target="_blank" rel="noopener">Instagram</a>
+          <a href="#">WhatsApp</a>
+        </div>
+      </div>
+      <div class="bottom">
+        <span>© 2026 La Cueva · Wein Martin Berg (WMBPro)</span>
+        <span>Gröbenzell bei München · Seit 2017</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Carrinho">
+    <div class="dhead"><h3>Seu carrinho</h3><button class="close" data-close-cart>×</button></div>
+    <div class="items" id="drawer-items"></div>
+    <div class="dfoot">
+      <div class="tot"><span class="tl">Total</span><span class="tv" id="drawer-total">0,00 €</span></div>
+      <div class="vat">inkl. MwSt. · frete e taxas no checkout</div>
+      <a href="carrinho.html" class="btn btn-primary btn-block">Finalizar compra</a>
+    </div>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

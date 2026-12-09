@@ -1,0 +1,311 @@
+<style>
+  :root{
+    --bg:#F4EADB; --surface:#FCF7EF; --ink:#2A1B14; --muted:#6E5A4E; --faint:#9A8474;
+    --line:rgba(42,27,20,.12); --line2:rgba(42,27,20,.22);
+    --wine:#8E2A33; --wine2:#6E1F27; --gold:#A9803F;
+    --soft:rgba(142,42,51,.07);
+    --ok:#4d6a2e; --ok-bg:rgba(93,120,50,.12);
+    --todo:#8E2A33; --todo-bg:rgba(142,42,51,.09);
+    --wait:#9a6a1e; --wait-bg:rgba(176,137,78,.16);
+    --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#16100D; --surface:#201612; --ink:#F1E7DA; --muted:#C7B2A0; --faint:#8f7565;
+      --line:rgba(241,231,218,.12); --line2:rgba(241,231,218,.22);
+      --wine:#C9515B; --wine2:#B0424B; --gold:#CBA25A; --soft:rgba(201,81,91,.12);
+      --ok:#9ec06a; --ok-bg:rgba(158,192,106,.14);
+      --todo:#C9515B; --todo-bg:rgba(201,81,91,.14);
+      --wait:#CBA25A; --wait-bg:rgba(203,162,90,.16);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#16100D; --surface:#201612; --ink:#F1E7DA; --muted:#C7B2A0; --faint:#8f7565;
+    --line:rgba(241,231,218,.12); --line2:rgba(241,231,218,.22);
+    --wine:#C9515B; --wine2:#B0424B; --gold:#CBA25A; --soft:rgba(201,81,91,.12);
+    --ok:#9ec06a; --ok-bg:rgba(158,192,106,.14);
+    --todo:#C9515B; --todo-bg:rgba(201,81,91,.14);
+    --wait:#CBA25A; --wait-bg:rgba(203,162,90,.16);
+  }
+  :root[data-theme="light"]{
+    --bg:#F4EADB; --surface:#FCF7EF; --ink:#2A1B14; --muted:#6E5A4E; --faint:#9A8474;
+    --line:rgba(42,27,20,.12); --line2:rgba(42,27,20,.22);
+    --wine:#8E2A33; --wine2:#6E1F27; --gold:#A9803F; --soft:rgba(142,42,51,.07);
+    --ok:#4d6a2e; --ok-bg:rgba(93,120,50,.12);
+    --todo:#8E2A33; --todo-bg:rgba(142,42,51,.09);
+    --wait:#9a6a1e; --wait-bg:rgba(176,137,78,.16);
+  }
+
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .shell{display:flex;min-height:100vh;}
+
+  /* sidebar */
+  .side{position:sticky;top:0;align-self:flex-start;height:100vh;width:270px;flex:none;padding:32px 26px;
+    background:linear-gradient(180deg,var(--surface),transparent);border-right:1px solid var(--line);overflow-y:auto;}
+  .brand{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.01em;line-height:1;}
+  .brand b{color:var(--wine);font-weight:600;font-style:italic;}
+  .brand-sub{margin-top:9px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);}
+  .langsw{display:flex;gap:4px;margin:22px 0;padding:4px;border:1px solid var(--line2);border-radius:999px;width:max-content;}
+  .langsw button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.05em;padding:5px 13px;border:none;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;}
+  .langsw button.on{background:var(--wine);color:#fff;}
+  nav a{display:flex;gap:11px;align-items:baseline;font-size:14px;color:var(--muted);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line);transition:color .15s,padding .15s;}
+  nav a .no{font-family:var(--serif);font-size:13px;color:var(--gold);width:20px;flex:none;}
+  nav a:hover,nav a.active{color:var(--wine);}
+  nav a.active{padding-left:5px;}
+
+  /* main */
+  .main{flex:1;min-width:0;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 44px;}
+  .hero{padding:70px 44px 30px;border-bottom:1px solid var(--line);}
+  .hero .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  .hero h1{font-family:var(--serif);font-size:clamp(34px,5vw,54px);font-weight:600;line-height:1.02;margin:14px 0 0;text-wrap:balance;}
+  .hero h1 i{color:var(--wine);}
+  .hero p{color:var(--muted);margin:16px 0 0;max-width:600px;}
+  .hero .live{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:7px 15px;}
+  .hero .live .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);}
+
+  section.blk{padding:54px 0;border-bottom:1px solid var(--line);}
+  .kick{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);font-weight:600;line-height:1.06;margin:12px 0 6px;text-wrap:balance;}
+  .lede{color:var(--muted);font-size:17px;margin:0 0 22px;max-width:620px;}
+  h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:26px 0 10px;}
+  p{margin:0 0 12px;}
+
+  ul.clean{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:9px;}
+  ul.clean li{position:relative;padding-left:20px;color:var(--muted);}
+  ul.clean li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  ul.clean li b{color:var(--ink);}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;}
+  .grid{display:grid;gap:16px;}
+  .g2{grid-template-columns:1fr 1fr;}
+  .card h3{margin-top:0;}
+
+  .change{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);}
+  .change .from{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--line2);font-size:14px;}
+  .change .to{color:var(--ink);font-size:14px;font-weight:600;}
+  .change .ar{color:var(--wine);font-size:15px;}
+
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap;}
+  .chip.ok{color:var(--ok);background:var(--ok-bg);}
+  .chip.todo{color:var(--todo);background:var(--todo-bg);}
+  .chip.wait{color:var(--wait);background:var(--wait-bg);}
+
+  .task{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);}
+  .task .t{color:var(--ink);font-size:14px;}
+  .task .t small{display:block;color:var(--faint);font-size:12px;margin-top:2px;}
+
+  .callout{border-left:3px solid var(--wine);background:var(--soft);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;color:var(--muted);}
+  .callout b{color:var(--ink);}
+  .steps{list-style:none;counter-reset:s;padding:0;margin:14px 0;display:grid;gap:12px;}
+  .steps li{counter-increment:s;position:relative;padding-left:44px;color:var(--muted);}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:-3px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:15px;color:var(--wine);border:1px solid var(--line2);background:var(--surface);}
+
+  footer.foot{padding:34px 44px 60px;color:var(--faint);font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-align:center;}
+
+  @media (max-width:860px){
+    .side{display:none;}
+    .wrap,.hero,.foot{padding-left:24px;padding-right:24px;}
+    .g2{grid-template-columns:1fr;}
+    .change{grid-template-columns:1fr;gap:3px;}
+    .change .ar{display:none;}
+  }
+</style>
+
+<div class="shell">
+  <aside class="side">
+    <div class="brand">La <b>Cueva</b></div>
+    <div class="brand-sub" data-pt="Playbook do Projeto" data-de="Projekt-Playbook">Playbook do Projeto</div>
+    <div class="langsw" role="group" aria-label="Idioma">
+      <button data-lang="pt" class="on" onclick="setLang('pt')">PT</button>
+      <button data-lang="de" onclick="setLang('de')">DE</button>
+    </div>
+    <nav id="nav">
+      <a href="#visao"><span class="no">01</span><span data-pt="Visão geral" data-de="Überblick">Visão geral</span></a>
+      <a href="#feedback"><span class="no">02</span><span data-pt="Feedback da Ana" data-de="Feedback der Kundin">Feedback da Ana</span></a>
+      <a href="#alcool"><span class="no">03</span><span data-pt="Adequação ao álcool" data-de="Alkohol-Compliance">Adequação ao álcool</span></a>
+      <a href="#ana"><span class="no">04</span><span data-pt="Ações da Ana" data-de="Aufgaben für Ana">Ações da Ana</span></a>
+      <a href="#falta"><span class="no">05</span><span data-pt="O que falta" data-de="Offene Punkte">O que falta</span></a>
+      <a href="#painel"><span class="no">06</span><span data-pt="Painel de conteúdo" data-de="Content-Panel">Painel de conteúdo</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="hero">
+      <div class="eyebrow" data-pt="Playbook do Projeto · Dominium" data-de="Projekt-Playbook · Dominium">Playbook do Projeto · Dominium</div>
+      <h1 data-pt="Site &amp; e-commerce da <i>La Cueva</i>" data-de="Website &amp; Online-Shop von <i>La Cueva</i>">Site &amp; e-commerce da <i>La Cueva</i></h1>
+      <p data-pt="Onde o projeto está, o que mudou com o feedback da cliente, o que fizemos para vender álcool na Alemanha e o que ainda falta para finalizar." data-de="Wo das Projekt steht, was sich nach dem Kundenfeedback geändert hat, was wir für den Alkoholverkauf in Deutschland umgesetzt haben und was noch fehlt.">Onde o projeto está, o que mudou com o feedback da cliente, o que fizemos para vender álcool na Alemanha e o que ainda falta para finalizar.</p>
+      <div class="live"><span class="dot"></span><span data-pt="No ar: la-cueva-site.vercel.app" data-de="Live: la-cueva-site.vercel.app">No ar: la-cueva-site.vercel.app</span></div>
+    </header>
+
+    <!-- 01 -->
+    <div class="wrap">
+    <section class="blk" id="visao">
+      <div class="kick" data-pt="01 · Visão geral" data-de="01 · Überblick">01 · Visão geral</div>
+      <h2 data-pt="Tudo o que foi feito" data-de="Alles, was umgesetzt wurde">Tudo o que foi feito</h2>
+      <p class="lede" data-pt="Da estratégia de marca ao site publicado, funcional e bilíngue." data-de="Von der Markenstrategie bis zur veröffentlichten, funktionsfähigen und zweisprachigen Website.">Da estratégia de marca ao site publicado, funcional e bilíngue.</p>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3 data-pt="Estratégia de marca" data-de="Markenstrategie">Estratégia de marca</h3>
+          <ul class="clean">
+            <li data-pt="<b>Dossiê de marca</b>: essência, voz, ICP, diferenciais." data-de="<b>Marken-Dossier</b>: Essenz, Stimme, Zielgruppe, Alleinstellung."><b>Dossiê de marca</b>: essência, voz, ICP, diferenciais.</li>
+            <li data-pt="<b>Pesquisa de mercado</b> de Munique (25 fontes)." data-de="<b>Marktforschung</b> für München (25 Quellen)."><b>Pesquisa de mercado</b> de Munique (25 fontes).</li>
+            <li data-pt="<b>Manual da marca</b> + direção visual." data-de="<b>Markenhandbuch</b> + visuelle Richtung."><b>Manual da marca</b> + direção visual.</li>
+            <li data-pt="<b>Plano de crescimento</b> de 6 meses." data-de="<b>Wachstumsplan</b> für 6 Monate."><b>Plano de crescimento</b> de 6 meses.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-pt="Site &amp; e-commerce" data-de="Website &amp; Shop">Site &amp; e-commerce</h3>
+          <ul class="clean">
+            <li data-pt="Páginas: Home, Eventos, Loja, Produto, Sobre, Blog, Contato, Carrinho." data-de="Seiten: Start, Events, Shop, Produkt, Über uns, Blog, Kontakt, Warenkorb.">Páginas: Home, Eventos, Loja, Produto, Sobre, Blog, Contato, Carrinho.</li>
+            <li data-pt="<b>Bilíngue DE/PT</b> com seletor ao vivo." data-de="<b>Zweisprachig DE/PT</b> mit Live-Umschalter."><b>Bilíngue DE/PT</b> com seletor ao vivo.</li>
+            <li data-pt="Carrinho + checkout, catálogo real (23 vinhos)." data-de="Warenkorb + Checkout, echter Katalog (23 Weine).">Carrinho + checkout, catálogo real (23 vinhos).</li>
+            <li data-pt="Logo real, favicon, responsivo, banners com arraste." data-de="Echtes Logo, Favicon, responsiv, Banner per Wischen.">Logo real, favicon, responsivo, banners com arraste.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout" data-pt="Também construímos um <b>painel de conteúdo próprio</b> (sem CMS pago) para editar vinhos, blog e eventos. Detalhes na seção 06." data-de="Wir haben außerdem ein <b>eigenes Content-Panel</b> gebaut (ohne kostenpflichtiges CMS), um Weine, Blog und Events zu pflegen. Details in Abschnitt 06.">Também construímos um <b>painel de conteúdo próprio</b> (sem CMS pago) para editar vinhos, blog e eventos. Detalhes na seção 06.</div>
+    </section>
+
+    <!-- 02 -->
+    <section class="blk" id="feedback">
+      <div class="kick" data-pt="02 · Feedback da cliente" data-de="02 · Kundenfeedback">02 · Feedback da cliente</div>
+      <h2 data-pt="O que mudou após a Ana" data-de="Was sich nach Anas Feedback änderte">O que mudou após a Ana</h2>
+      <p class="lede" data-pt="Formato e cores foram aprovados. Ajustamos o conteúdo conforme os pontos dela." data-de="Format und Farben wurden freigegeben. Den Inhalt haben wir gemäß ihren Punkten angepasst.">Formato e cores foram aprovados. Ajustamos o conteúdo conforme os pontos dela.</p>
+
+      <div class="change"><span class="from" data-pt="&quot;30 pessoas&quot; / número de vagas" data-de="&quot;30 Personen&quot; / Platzanzahl">"30 pessoas" / número de vagas</span><span class="ar">→</span><span class="to" data-pt="&quot;Reserve seu lugar&quot; (sem número)" data-de="&quot;Sichern Sie sich Ihren Platz&quot; (ohne Zahl)">"Reserve seu lugar" (sem número)</span></div>
+      <div class="change"><span class="from" data-pt="&quot;Pequenos produtores&quot;" data-de="&quot;Kleine Winzer&quot;">"Pequenos produtores"</span><span class="ar">→</span><span class="to" data-pt="Premiados, exclusivos, produção controlada" data-de="Prämiert, exklusiv, kontrollierte Produktion">Premiados, exclusivos, produção controlada</span></div>
+      <div class="change"><span class="from" data-pt="&quot;Curadoria&quot; (Kuratiert)" data-de="&quot;Kuratiert&quot;">"Curadoria" (Kuratiert)</span><span class="ar">→</span><span class="to" data-pt="Vinicultores e enólogos de várias gerações (França e Alemanha)" data-de="Winzer und Önologen aus mehreren Generationen (Frankreich und Deutschland)">Vinicultores e enólogos de várias gerações (França e Alemanha)</span></div>
+      <div class="change"><span class="from" data-pt="&quot;Cantina&quot;" data-de="&quot;Cantina&quot;">"Cantina"</span><span class="ar">→</span><span class="to" data-pt="&quot;Fonda&quot; (casa de comida caseira mexicana)" data-de="&quot;Fonda&quot; (mexikanisches Wirtshaus)">"Fonda" (casa de comida caseira mexicana)</span></div>
+      <div class="change"><span class="from" data-pt="Sem história do vinho bio" data-de="Ohne Geschichte des Bio-Weins">Sem história do vinho bio</span><span class="ar">→</span><span class="to" data-pt="Incluído: vinho biológico + intelectualidade" data-de="Ergänzt: Bio-Wein + Intellektualität">Incluído: vinho biológico + intelectualidade</span></div>
+    </section>
+
+    <!-- 03 -->
+    <section class="blk" id="alcool">
+      <div class="kick" data-pt="03 · Compliance" data-de="03 · Compliance">03 · Compliance</div>
+      <h2 data-pt="Adaptações para vender álcool" data-de="Anpassungen für den Alkoholverkauf">Adaptações para vender álcool</h2>
+      <p class="lede" data-pt="O que já ajustamos no site para atender às regras alemãs (e ao que os provedores de pagamento exigem)." data-de="Was wir bereits angepasst haben, um die deutschen Regeln (und die Anforderungen der Zahlungsanbieter) zu erfüllen.">O que já ajustamos no site para atender às regras alemãs (e ao que os provedores de pagamento exigem).</p>
+
+      <ul class="clean">
+        <li data-pt="<b>Age gate 18+</b> na entrada do site." data-de="<b>Altersabfrage 18+</b> beim Betreten der Seite."><b>Age gate 18+</b> na entrada do site.</li>
+        <li data-pt="<b>Idade reforçada no checkout</b> + aviso de verificação na entrega." data-de="<b>Altershinweis im Checkout</b> + Hinweis zur Prüfung bei Lieferung."><b>Idade reforçada no checkout</b> + aviso de verificação na entrega.</li>
+        <li data-pt="<b>Grundpreis (€/litro)</b> e <b>&quot;Enthält Sulfite&quot;</b> em todos os vinhos." data-de="<b>Grundpreis (€/Liter)</b> und <b>&quot;Enthält Sulfite&quot;</b> bei allen Weinen."><b>Grundpreis (€/litro)</b> e <b>"Enthält Sulfite"</b> em todos os vinhos.</li>
+        <li data-pt="Botão de compra legal: <b>&quot;Zahlungspflichtig bestellen&quot;</b>." data-de="Rechtssicherer Bestellbutton: <b>&quot;Zahlungspflichtig bestellen&quot;</b>.">Botão de compra legal: <b>"Zahlungspflichtig bestellen"</b>.</li>
+        <li data-pt="Não anunciamos meios de pagamento antes de aprovados." data-de="Keine Werbung für Zahlungsarten vor deren Freigabe.">Não anunciamos meios de pagamento antes de aprovados.</li>
+        <li data-pt="Removido o link <b>ODR</b> (plataforma encerrada em 2025)." data-de="<b>ODR</b>-Link entfernt (Plattform 2025 eingestellt)."><b>Removido o link ODR</b> (plataforma encerrada em 2025).</li>
+        <li data-pt="<b>Alemão como idioma padrão</b>; páginas legais estruturadas." data-de="<b>Deutsch als Standardsprache</b>; Rechtsseiten strukturiert."><b>Alemão como idioma padrão</b>; páginas legais estruturadas.</li>
+      </ul>
+
+      <div class="callout"><b data-pt="Planejado (fora do site):" data-de="Geplant (außerhalb der Website):">Planejado (fora do site):</b> <span data-pt="verificação de idade na entrega via DHL Ident-Check, caixas de vinho certificadas PTZ e registro LUCID (lei de embalagens)." data-de="Altersprüfung bei Lieferung per DHL Ident-Check, PTZ-zertifizierte Weinkartons und LUCID-Registrierung (Verpackungsgesetz).">verificação de idade na entrega via DHL Ident-Check, caixas de vinho certificadas PTZ e registro LUCID (lei de embalagens).</span></div>
+    </section>
+
+    <!-- 04 -->
+    <section class="blk" id="ana">
+      <div class="kick" data-pt="04 · Depende da cliente" data-de="04 · Aufgaben der Kundin">04 · Depende da cliente</div>
+      <h2 data-pt="O que a Ana precisa aprovar ou fazer" data-de="Was Ana freigeben oder erledigen muss">O que a Ana precisa aprovar ou fazer</h2>
+      <p class="lede" data-pt="Estes itens desbloqueiam o restante. Sem eles, não dá para submeter ao provedor de pagamento." data-de="Diese Punkte schalten den Rest frei. Ohne sie ist keine Einreichung beim Zahlungsanbieter möglich.">Estes itens desbloqueiam o restante. Sem eles, não dá para submeter ao provedor de pagamento.</p>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3 data-pt="Dados e decisões" data-de="Daten und Entscheidungen">Dados e decisões</h3>
+          <ul class="clean">
+            <li data-pt="Razão social, endereço, USt-IdNr., representante (Impressum)." data-de="Firmenname, Anschrift, USt-IdNr., Vertreter (Impressum).">Razão social, endereço, USt-IdNr., representante (Impressum).</li>
+            <li data-pt="Decidir <b>16 ou 18 anos</b> e documentar." data-de="<b>16 oder 18 Jahre</b> festlegen und dokumentieren.">Decidir <b>16 ou 18 anos</b> e documentar.</li>
+            <li data-pt="<b>Domínio próprio</b> + e-mail corporativo." data-de="<b>Eigene Domain</b> + Firmen-E-Mail."><b>Domínio próprio</b> + e-mail corporativo.</li>
+            <li data-pt="Escolher a rota de pagamento (<b>Mollie</b>) e abrir a conta." data-de="Zahlungsweg wählen (<b>Mollie</b>) und Konto eröffnen.">Escolher a rota de pagamento (<b>Mollie</b>) e abrir a conta.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-pt="Operação e conteúdo" data-de="Betrieb und Inhalt">Operação e conteúdo</h3>
+          <ul class="clean">
+            <li data-pt="Conta <b>DHL</b> + serviço de idade + tabela de frete." data-de="<b>DHL</b>-Konto + Altersservice + Versandtabelle.">Conta <b>DHL</b> + serviço de idade + tabela de frete.</li>
+            <li data-pt="Registro <b>LUCID</b> + licença de embalagens." data-de="<b>LUCID</b>-Registrierung + Verpackungslizenz.">Registro <b>LUCID</b> + licença de embalagens.</li>
+            <li data-pt="<b>Fotos</b> frente/verso + dados dos 23 vinhos." data-de="<b>Fotos</b> Vorder-/Rückseite + Daten der 23 Weine."><b>Fotos</b> frente/verso + dados dos 23 vinhos.</li>
+            <li data-pt="Licenças de venda online + eventos; revisão jurídica dos textos." data-de="Lizenzen für Online-Verkauf + Events; juristische Prüfung der Texte.">Licenças de venda online + eventos; revisão jurídica dos textos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="blk" id="falta">
+      <div class="kick" data-pt="05 · Execução" data-de="05 · Umsetzung">05 · Execução</div>
+      <h2 data-pt="O que ainda falta" data-de="Was noch offen ist">O que ainda falta</h2>
+      <p class="lede" data-pt="Mapa das tarefas para finalizar o site, com o status atual de cada uma." data-de="Übersicht der Aufgaben zur Fertigstellung der Website, mit aktuellem Status.">Mapa das tarefas para finalizar o site, com o status atual de cada uma.</p>
+
+      <div class="task"><span class="t" data-pt="Páginas Versand, Rückgabe, Jugendschutz, Zahlungsmethoden" data-de="Seiten Versand, Rückgabe, Jugendschutz, Zahlungsmethoden">Páginas Versand, Rückgabe, Jugendschutz, Zahlungsmethoden</span><span class="chip todo" data-pt="A fazer · Dev" data-de="Offen · Dev">A fazer · Dev</span></div>
+      <div class="task"><span class="t" data-pt="Cookie banner + auto-hospedar fontes" data-de="Cookie-Banner + Schriften selbst hosten">Cookie banner + auto-hospedar fontes</span><span class="chip todo" data-pt="A fazer · Dev" data-de="Offen · Dev">A fazer · Dev</span></div>
+      <div class="task"><span class="t" data-pt="Catálogo em HTML/SSR (visível ao analista/Google)" data-de="Katalog in HTML/SSR (für Prüfer/Google sichtbar)">Catálogo em HTML/SSR (visível ao analista/Google)</span><span class="chip todo" data-pt="A fazer · Dev" data-de="Offen · Dev">A fazer · Dev</span></div>
+      <div class="task"><span class="t" data-pt="Ligar a persistência do painel (GitHub ou Blob)" data-de="Panel-Persistenz aktivieren (GitHub oder Blob)">Ligar a persistência do painel (GitHub ou Blob)<small data-pt="Senha já ativa; falta o armazenamento." data-de="Passwort aktiv; Speicher fehlt noch.">Senha já ativa; falta o armazenamento.</small></span><span class="chip wait" data-pt="Depende da Ana" data-de="Wartet auf Ana">Depende da Ana</span></div>
+      <div class="task"><span class="t" data-pt="Integrar pagamento (Mollie + PayPal)" data-de="Zahlung integrieren (Mollie + PayPal)">Integrar pagamento (Mollie + PayPal)</span><span class="chip wait" data-pt="Depende da conta" data-de="Wartet auf Konto">Depende da conta</span></div>
+      <div class="task"><span class="t" data-pt="Logística: DHL Ident-Check + caixas + LUCID" data-de="Logistik: DHL Ident-Check + Kartons + LUCID">Logística: DHL Ident-Check + caixas + LUCID</span><span class="chip wait" data-pt="Depende da Ana" data-de="Wartet auf Ana">Depende da Ana</span></div>
+      <div class="task"><span class="t" data-pt="Textos legais finais" data-de="Finale Rechtstexte">Textos legais finais</span><span class="chip wait" data-pt="Advogado" data-de="Anwalt">Advogado</span></div>
+      <div class="task"><span class="t" data-pt="Fotos reais + restaurantes parceiros reais" data-de="Echte Fotos + echte Partnerrestaurants">Fotos reais + restaurantes parceiros reais</span><span class="chip wait" data-pt="Depende da Ana" data-de="Wartet auf Ana">Depende da Ana</span></div>
+      <div class="task"><span class="t" data-pt="Tradução 100% para o alemão (launch)" data-de="Vollständige Übersetzung ins Deutsche (Launch)">Tradução 100% para o alemão (launch)</span><span class="chip todo" data-pt="A fazer · Dev" data-de="Offen · Dev">A fazer · Dev</span></div>
+    </section>
+
+    <!-- 06 -->
+    <section class="blk" id="painel">
+      <div class="kick" data-pt="06 · Ferramenta" data-de="06 · Werkzeug">06 · Ferramenta</div>
+      <h2 data-pt="Nosso painel de conteúdo" data-de="Unser Content-Panel">Nosso painel de conteúdo</h2>
+      <p class="lede" data-pt="Um painel próprio (sem CMS pago) para editar o site sem programador. Ana ou Dominium podem usar." data-de="Ein eigenes Panel (ohne kostenpflichtiges CMS), um die Website ohne Entwickler zu pflegen. Ana oder Dominium können es nutzen.">Um painel próprio (sem CMS pago) para editar o site sem programador. Ana ou Dominium podem usar.</p>
+
+      <h3 data-pt="Como funciona" data-de="So funktioniert es">Como funciona</h3>
+      <ol class="steps">
+        <li data-pt="Entrar em <b>/admin</b> com senha." data-de="Bei <b>/admin</b> mit Passwort anmelden.">Entrar em <b>/admin</b> com senha.</li>
+        <li data-pt="Abas <b>Vinhos · Blog · Eventos</b>: adicionar, editar ou excluir." data-de="Reiter <b>Weine · Blog · Events</b>: hinzufügen, bearbeiten oder löschen.">Abas <b>Vinhos · Blog · Eventos</b>: adicionar, editar ou excluir.</li>
+        <li data-pt="Clicar <b>Publicar</b> → o site se reconstrói sozinho em ~1 minuto." data-de="Auf <b>Veröffentlichen</b> klicken → die Website baut sich in ~1 Minute neu auf.">Clicar <b>Publicar</b> → o site se reconstrói sozinho em ~1 minuto.</li>
+      </ol>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3 data-pt="Vantagens" data-de="Vorteile">Vantagens</h3>
+          <ul class="clean">
+            <li data-pt="<b>Custo € 0</b>, sem mensalidade." data-de="<b>Kosten € 0</b>, keine monatliche Gebühr."><b>Custo € 0</b>, sem mensalidade.</li>
+            <li data-pt="100% nosso, sem depender de terceiros." data-de="100% unser, ohne Drittanbieter.">100% nosso, sem depender de terceiros.</li>
+            <li data-pt="Cobre vinhos <b>e</b> blog num só lugar." data-de="Deckt Weine <b>und</b> Blog an einem Ort ab.">Cobre vinhos <b>e</b> blog num só lugar.</li>
+            <li data-pt="Deixa o catálogo em HTML (o que o PSP exige)." data-de="Liefert den Katalog in HTML (was der PSP verlangt).">Deixa o catálogo em HTML (o que o PSP exige).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-pt="Status atual" data-de="Aktueller Status">Status atual</h3>
+          <ul class="clean">
+            <li data-pt="Painel e senha: <b>no ar</b>." data-de="Panel und Passwort: <b>live</b>.">Painel e senha: <b>no ar</b>.</li>
+            <li data-pt="&quot;Publicar&quot; automático: falta ligar o armazenamento (GitHub ou Vercel Blob)." data-de="Automatisches &quot;Veröffentlichen&quot;: Speicher (GitHub oder Vercel Blob) muss noch aktiviert werden.">"Publicar" automático: falta ligar o armazenamento (GitHub ou Vercel Blob).</li>
+            <li data-pt="Enquanto isso: editar + &quot;Baixar JSON&quot; e enviar para nós." data-de="Bis dahin: bearbeiten + &quot;JSON herunterladen&quot; und an uns senden.">Enquanto isso: editar + "Baixar JSON" e enviar para nós.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <footer class="foot">La Cueva · Wein Martin Berg · Dominium · 2026</footer>
+  </main>
+</div>
+
+<script>
+  function setLang(l){
+    document.documentElement.setAttribute('lang', l==='de'?'de':'pt-BR');
+    document.querySelectorAll('[data-pt]').forEach(function(el){
+      var v = el.getAttribute('data-'+l);
+      if(v!=null) el.innerHTML = v;
+    });
+    document.querySelectorAll('.langsw button').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-lang')===l);
+    });
+  }
+  // scroll spy
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(l){l.classList.remove('active');}); var a=map[e.target.id]; if(a) a.classList.add('active'); }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section.blk').forEach(function(s){ obs.observe(s); });
+</script>

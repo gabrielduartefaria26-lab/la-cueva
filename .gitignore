@@ -1,0 +1,16 @@
+# Segredos e credenciais — NUNCA versionar
+.env
+.env.*
+!.env.example
+.vercel/
+*.pem
+
+# Dependências (reinstalar com npm install)
+node_modules/
+
+# Sistema / editor
+.DS_Store
+*.log
+npm-debug.log*
+.idea/
+.vscode/
